@@ -261,8 +261,8 @@ footer a{color:var(--ink2)}
 <section id="work" aria-labelledby="work-h">
   <div class="wrap">
     <div class="shead">
-      <h2 id="work-h">Four products, built and shipped end to end.</h2>
-      <p>Each one started from a real need, has tests or a validation method behind it, and has its security designed in rather than added later.</p>
+      <h2 id="work-h">Four things I built and still run.</h2>
+      <p>Each one started from a real need, is in use today, and has its security designed in rather than added later.</p>
     </div>
 
     <article class="feature" id="social-pulse">
@@ -284,7 +284,29 @@ footer a{color:var(--ink2)}
       </figure>
     </article>
 
-    <article class="feature flip" id="ukraine">
+    <article class="feature flip" id="crew">
+      <div class="copy">
+        <h3>Crew Hangouts</h3>
+        <div class="kind"><i></i><i class="s"></i>Software and security · 2026</div>
+        <ul class="tags"><li>JavaScript</li><li>Firebase</li><li>Firestore rules</li><li>Cloudflare Workers</li><li>Web Push</li><li>PWA</li></ul>
+        <p>A private app my friend group uses to plan hangouts. Everyone marks when they're busy, posts ideas and votes on dates and places, then the organiser locks it in.</p>
+        <ul class="pts">
+          <li>Busy checks understand times and multi-day trips, so someone who works 9 to 5 isn't counted as busy for a 7pm dinner, and suggested dates are ranked by who can make them.</li>
+          <li>A Cloudflare Worker sends emails and phone notifications for new ideas, confirmed plans and day-before reminders. Everything runs on free plans.</li>
+        </ul>
+        <div class="stats"><div><b>159</b>rule and emulator checks</div><div><b>$0</b>a month to run</div></div>
+        <div class="secline"><svg width="16" height="16"><use href="#i-shield"/></svg><span><b>Security:</b> friends only. Firestore rules on the server decide who can read or change anything, not the page, and only admins can see phone numbers.</span></div>
+      </div>
+      <div>
+        <figure class="window">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Crew Hangouts · Planning a trip</span></div>
+          <img src="assets/crew-hangouts-trip.webp" width="1280" height="933" loading="lazy" alt="Crew Hangouts planning a weekend away: three date options, each showing who is busy on which days, with the date everyone is free for marked most popular.">
+        </figure>
+        <p class="cap">Demo mode, with made-up friends.</p>
+      </div>
+    </article>
+
+    <article class="feature" id="ukraine">
       <div class="copy">
         <h3>Ukraine War Updates</h3>
         <div class="kind"><i></i><i class="s"></i>Software and security · 2026</div>
@@ -306,53 +328,26 @@ footer a{color:var(--ink2)}
       </div>
     </article>
 
-    <article class="feature" id="afl">
+    <article class="feature flip" id="homelab">
       <div class="copy">
-        <h3>AFL Fantasy Analytics</h3>
-        <div class="kind"><i></i>Software · 2025–2026</div>
-        <ul class="tags"><li>Python</li><li>LightGBM</li><li>R</li><li>pandas</li></ul>
-        <p>A data pipeline and model that predicts player scores for AFL Fantasy and SuperCoach.</p>
+        <h3>Home lab</h3>
+        <div class="kind"><i class="s"></i>Infrastructure and security · 2026</div>
+        <ul class="tags"><li>Ubuntu Server</li><li>Docker</li><li>Portainer</li><li>Tailscale</li><li>SSH</li></ul>
+        <p>A server at home that runs my own software around the clock: Social Pulse, the S.C.O.O.B.Y Discord bot and, most recently, the Hermes AI agent.</p>
         <ul class="pts">
-          <li>Every feature is strictly lagged, so no prediction ever sees data from its own game or later.</li>
-          <li>Held out the 2023 and 2024 seasons for validation, where it beat heuristic baselines on captaincy picks. A second version in R adds empirical Bayes shrinkage and a backtest harness.</li>
+          <li>Hermes can run shell commands, so it lives in its own container with one folder, a 4 GB memory cap and no access to Docker. Removing it takes two commands.</li>
+          <li>The rest of the network is mine too: DHCP and DNS run in-house, a DNS sinkhole blocks ads for every device, and the bot monitors my game servers.</li>
         </ul>
+        <div class="secline"><svg width="16" height="16"><use href="#i-shield"/></svg><span><b>Security:</b> SSH key sign-in, Tailscale for access away from home, and app secrets in files only the service account can read.</span></div>
       </div>
-      <div class="panel" role="img" aria-label="Pipeline: six public sources, joined into more than 13,000 player files, turned into lagged features, modelled with LightGBM, then validated on the 2023 and 2024 seasons.">
-        <div class="ptitle"><span>How the model is built</span><span class="mono">afl-fantasy/</span></div>
+      <div class="panel" role="img" aria-label="What runs on the home server: Social Pulse, the S.C.O.O.B.Y Discord bot and the Hermes AI agent, each in its own Docker container, managed with Portainer and reached over the home network or Tailscale.">
+        <div class="ptitle"><span>What runs on it</span><span class="mono">racker-server</span></div>
         <div class="flow">
-          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-db"/></svg></span><div><b>Collect</b><span>Six public data sources, scraped and joined</span></div><em>6 sources</em></div>
-          <div class="join"></div>
-          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-layers"/></svg></span><div><b>Engineer</b><span>Lagged features only, so no data leaks in</span></div><em>13,000+ files</em></div>
-          <div class="join"></div>
-          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-chart"/></svg></span><div><b>Model</b><span>LightGBM, with an R version using empirical Bayes</span></div><em>LightGBM · R</em></div>
-          <div class="join"></div>
-          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-check"/></svg></span><div><b>Validate</b><span>Held-out seasons, compared with heuristic baselines</span></div><em>2023–24</em></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="feature flip" id="finance">
-      <div class="copy">
-        <h3>Finance Central</h3>
-        <div class="kind"><i></i>Software · 2026</div>
-        <ul class="tags"><li>Python</li><li>Flask</li><li>PostgreSQL</li><li>Alembic</li><li>Docker Compose</li><li>pytest</li></ul>
-        <p>A net-worth tracker for cash, ASX shares and crypto, valued against cached market data and benchmarked against the ASX 200.</p>
-        <ul class="pts">
-          <li>Runs entirely in Docker behind a small CLI, and warns on start-up when database migrations are behind.</li>
-          <li>Refresh jobs pull RBA series and daily closes. ASX prices are re-fetched in full each run, because share splits restate history.</li>
-        </ul>
-        <div class="secline"><svg width="16" height="16"><use href="#i-shield"/></svg><span><b>Resilience:</b> backups prune themselves, and any restore can be rehearsed in a throwaway container before it touches live data.</span></div>
-      </div>
-      <div class="panel" role="img" aria-label="Architecture: market data jobs feed a Flask web app backed by PostgreSQL in Docker; backups are dumped and verified in a throwaway container before any restore.">
-        <div class="ptitle"><span>How it's put together</span><span class="mono">docker compose</span></div>
-        <div class="flow">
-          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-chart"/></svg></span><div><b>Market data</b><span>RBA cash rate, CPI, AUD/USD, ASX and crypto closes</span></div><em>weekly</em></div>
-          <div class="join"></div>
-          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-box"/></svg></span><div><b>Flask app + PostgreSQL</b><span>Migration check on every start</span></div><em>web · db</em></div>
-          <div class="join"></div>
-          <div class="step"><span class="ic s"><svg width="16" height="16"><use href="#i-db"/></svg></span><div><b>Backup</b><span>Portable pg_dump archives, pruned automatically</span></div><em>pg_dump -Fc</em></div>
-          <div class="join"></div>
-          <div class="step"><span class="ic s"><svg width="16" height="16"><use href="#i-check"/></svg></span><div><b>Verify restore</b><span>Loaded into a throwaway container and checked</span></div><em>-Verify</em></div>
+          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-chart"/></svg></span><div><b>Social Pulse</b><span>Express and PostgreSQL, in pitch mode for demos</span></div><em>:3000</em></div>
+          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-box"/></svg></span><div><b>S.C.O.O.B.Y</b><span>Discord bot with live Minecraft server monitoring</span></div><em>docker</em></div>
+          <div class="step"><span class="ic s"><svg width="16" height="16"><use href="#i-shield"/></svg></span><div><b>Hermes agent</b><span>Locked to its own folder, no Docker socket</span></div><em>4 GB cap</em></div>
+          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-layers"/></svg></span><div><b>Portainer</b><span>Manages the containers</span></div><em>admin</em></div>
+          <div class="step"><span class="ic s"><svg width="16" height="16"><use href="#i-check"/></svg></span><div><b>Access</b><span>Home network, or Tailscale when away</span></div><em>SSH keys</em></div>
         </div>
       </div>
     </article>
@@ -365,11 +360,11 @@ footer a{color:var(--ink2)}
       <button type="button" aria-pressed="false" data-f="sec">Security</button>
     </div>
     <div class="list" id="list">
-      <div class="item" data-k="sw"><h4><i></i>Crew Hangouts</h4><p>A private planner for a friend group, installable as an app. Busy days, weekly commitments and a heat map of who's free, then votes on dates and places.</p><div class="meta">JavaScript · Firebase · Firestore rules · PWA</div></div>
+      <div class="item" data-k="sw"><h4><i></i>S.C.O.O.B.Y</h4><p>A modular Discord bot with Claude-powered chat, music, live Minecraft server monitoring and a two-way chat bridge. It runs in Docker on my home server.</p><div class="meta">Python · discord.py · Claude API · Docker</div></div>
       <div class="item" data-k="sw"><h4><i></i>WorldNews</h4><p>An interactive world map of the day's headlines in any language, with each article placed under every country it relates to.</p><div class="meta">Python · Dash · Leaflet · NewsAPI</div></div>
-      <div class="item" data-k="sw"><h4><i></i>S.C.O.O.B.Y</h4><p>A modular Discord bot with Claude-powered chat, music, live Minecraft server monitoring and a two-way chat bridge, running in Docker.</p><div class="meta">Python · discord.py · Claude API · Docker</div></div>
+      <div class="item" data-k="sw"><h4><i></i>AFL Fantasy model</h4><p>A one-off experiment, for now: a model that predicts AFL Fantasy and SuperCoach scores, trained only on past games and tested on two held-out seasons.</p><div class="meta">Python · LightGBM · R · pandas</div></div>
       <div class="item" data-k="sw"><h4><i></i>AI investment research</h4><p>In progress: AI agents that research sectors such as defence spending for long-term investing, plus an ASX-aware paper-trading engine.</p><div class="meta">Python · multi-agent systems · Claude API</div></div>
-      <div class="item" data-k="sec"><h4><i class="s"></i>Home lab</h4><p>My own network: routing, DHCP and DNS run in-house, a DNS sinkhole blocks ads for every device, and I host game servers my bot monitors.</p><div class="meta">Linux · systemd · DNS · DHCP</div></div>
+      <div class="item" data-k="sw"><h4><i></i>Finance Central</h4><p>A net-worth tracker for cash, ASX shares and crypto, benchmarked against the ASX 200. It isn't my project: I'm helping its creator develop it.</p><div class="meta">Contributor · Python · Flask · PostgreSQL · Docker</div></div>
       <div class="item" data-k="sec"><h4><i class="s"></i>Competitions</h4><p>National top 10 finalist in Cyber Taipan (2020), and a competitor in the BSides cyber security competition.</p><div class="meta">CTF · since school</div></div>
     </div>
   </div>
