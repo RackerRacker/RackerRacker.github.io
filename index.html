@@ -44,6 +44,8 @@ header.nav.scrolled{border-bottom-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;letter-spacing:-.01em;margin-right:auto}
 .brand svg{flex:none}
+.brand,.nav .btn{white-space:nowrap}
+@media(max-width:440px){.brand-name{display:none}}
 .nav nav{display:flex;gap:2px}
 .nav nav a{color:var(--ink2);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
 .nav nav a:hover{color:var(--ink);background:#ffffff0d}
@@ -166,6 +168,11 @@ background:radial-gradient(520px 380px at var(--gx,72%) var(--gy,38%),#5b67ff40,
 
 /* uni table */
 .scroll{overflow-x:auto}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:48px}
+.units h3{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;margin:0 0 14px}
+.units h3 i{width:8px;height:8px;border-radius:2px;background:var(--sw)}.units h3 i.s{background:var(--sec)}.units h3 i.n{background:var(--mute)}
+.units ul{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.units li{font-size:14px;color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:4px 11px;background:#ffffff05}
 table{width:100%;border-collapse:collapse;font-size:15.5px}
 th{text-align:left;font-weight:500;color:var(--mute);font-size:13.5px;padding:0 16px 12px 0;border-bottom:1px solid var(--line2)}
 td{padding:18px 16px 18px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
@@ -188,15 +195,27 @@ td:last-child{color:var(--mute);font-size:14px;width:22%}
 .timeline b{color:var(--ink);font-weight:600;display:block}
 
 /* contact */
-.contact{position:relative;margin-top:clamp(80px,11vw,140px);padding:clamp(72px,10vw,120px) 0;border-top:1px solid var(--line);overflow:hidden;isolation:isolate}
-.contact::before{content:"";position:absolute;inset:auto 0 -340px;height:600px;z-index:-1;background:radial-gradient(600px 300px at 40% 50%,#5b67ff33,transparent 70%),radial-gradient(500px 280px at 62% 60%,#ff6a442b,transparent 70%)}
+.contact{position:relative;margin-top:clamp(80px,11vw,140px);padding:clamp(72px,10vw,120px) 0;border-top:1px solid var(--line);overflow-x:clip;isolation:isolate}
+.contact::before{content:"";position:absolute;inset:auto 0 0;height:600px;z-index:-1;background:radial-gradient(600px 300px at 40% 50%,#5b67ff33,transparent 70%),radial-gradient(500px 280px at 62% 60%,#ff6a442b,transparent 70%)}
 .contact h2{font-size:clamp(36px,5vw,64px);max-width:16ch}
 .contact .lead{margin:20px 0 32px}
-.mail{font-size:clamp(20px,2.4vw,28px);font-weight:500;letter-spacing:-.01em;text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:4px}
+.mail{appearance:none;background:none;border:0;color:inherit;font-family:inherit;cursor:pointer;font-size:clamp(20px,2.4vw,28px);font-weight:500;letter-spacing:-.01em;text-decoration:none;border-bottom:1px solid var(--line2);padding:0 0 4px}
 .mail:hover{border-bottom-color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 footer a{color:var(--ink2)}
+
+/* email chooser */
+.mailpick{position:relative;display:inline-flex;max-width:100%}
+.btn{font-family:inherit;cursor:pointer}
+.mailmenu{position:absolute;top:calc(100% + 8px);left:0;z-index:30;width:max-content;min-width:240px;max-width:calc(100vw - 48px);padding:6px;display:grid;gap:2px;border:1px solid var(--line2);border-radius:12px;background:var(--surf);box-shadow:0 24px 60px -20px #000}
+.mailmenu[hidden]{display:none}
+.nav .mailmenu{left:auto;right:0}
+.mailmenu a,.mailmenu button{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:42px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;text-decoration:none;cursor:pointer}
+.mailmenu a:hover,.mailmenu button:hover,.mailmenu a:focus-visible,.mailmenu button:focus-visible{background:#ffffff0f}
+.mailmenu svg{color:var(--mute);flex:none}
+.mailmenu span{color:var(--mute);font-size:13.5px}
+.mailmenu .copy-mail{margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;padding-top:2px}
 </style>
 </head>
 <body>
@@ -215,16 +234,17 @@ footer a{color:var(--ink2)}
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Dashiell Brown-Rees, back to top">
-      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#161a23" stroke="#2e3443"/><path d="M7 7.5h4.2a5.5 5.5 0 0 1 0 11H7Z" fill="none" stroke="#7b88ff" stroke-width="2"/><path d="M15 18.5V7.5h3a3 3 0 0 1 0 6h-3l4.2 5" fill="none" stroke="#ff7d5c" stroke-width="2" stroke-linejoin="round"/></svg>
-      Dashiell Brown-Rees
+      <svg class="mono-mark" width="44" height="28" viewBox="0 0 44 28" aria-hidden="true"><rect x=".5" y=".5" width="43" height="27" rx="8" fill="#161a23" stroke="#2e3443"/><text x="22" y="18.4" text-anchor="middle" fill="#eef0f5" font-family="Mona Sans, ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing=".6">DBR</text><path d="M10 22.2h12" stroke="#7b88ff" stroke-width="1.6" stroke-linecap="round"/><path d="M22 22.2h12" stroke="#ff7d5c" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span class="brand-name">Dashiell Brown-Rees</span>
     </a>
     <nav aria-label="Sections">
       <a href="#work">Work</a>
+      <a href="#agents">AI agents</a>
       <a href="#security">Security</a>
       <a href="#university">University</a>
       <a href="#about">About</a>
     </nav>
-    <a class="btn pri" href="mailto:dashiellbr@gmail.com"><svg width="15" height="15"><use href="#i-mail"/></svg>Email me</a>
+    <div class="mailpick"><button class="btn pri" type="button" aria-haspopup="menu" aria-expanded="false"><svg width="15" height="15"><use href="#i-mail"/></svg>Email me</button><div class="mailmenu" role="menu" hidden><a role="menuitem" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dashiellbr@gmail.com" target="_blank" rel="noopener noreferrer">Gmail<svg width="14" height="14"><use href="#i-arrow"/></svg></a><a role="menuitem" href="https://outlook.office.com/mail/deeplink/compose?to=dashiellbr@gmail.com" target="_blank" rel="noopener noreferrer">Outlook<svg width="14" height="14"><use href="#i-arrow"/></svg></a><a role="menuitem" href="mailto:dashiellbr@gmail.com" target="_blank" rel="noopener noreferrer">Your mail app<svg width="14" height="14"><use href="#i-arrow"/></svg></a><button role="menuitem" type="button" class="copy-mail">Copy address<span>dashiellbr@gmail.com</span></button></div></div>
   </div>
 </header>
 
@@ -237,9 +257,9 @@ footer a{color:var(--ink2)}
       <div class="side">
       <p class="lead">Final-year Software Engineering student at the University of Canberra. I ship full-stack products end to end, design networks that are secure by default, and explain both in plain English.</p>
       <div class="actions">
-        <a class="btn pri" href="mailto:dashiellbr@gmail.com"><svg width="15" height="15"><use href="#i-mail"/></svg>Email me</a>
-        <a class="btn" href="https://github.com/RackerRacker">GitHub<svg width="14" height="14"><use href="#i-arrow"/></svg></a>
-        <a class="btn" href="https://www.linkedin.com/in/dashiell-brown-rees-1051912b3">LinkedIn<svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+        <div class="mailpick"><button class="btn pri" type="button" aria-haspopup="menu" aria-expanded="false"><svg width="15" height="15"><use href="#i-mail"/></svg>Email me</button><div class="mailmenu" role="menu" hidden><a role="menuitem" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dashiellbr@gmail.com" target="_blank" rel="noopener noreferrer">Gmail<svg width="14" height="14"><use href="#i-arrow"/></svg></a><a role="menuitem" href="https://outlook.office.com/mail/deeplink/compose?to=dashiellbr@gmail.com" target="_blank" rel="noopener noreferrer">Outlook<svg width="14" height="14"><use href="#i-arrow"/></svg></a><a role="menuitem" href="mailto:dashiellbr@gmail.com" target="_blank" rel="noopener noreferrer">Your mail app<svg width="14" height="14"><use href="#i-arrow"/></svg></a><button role="menuitem" type="button" class="copy-mail">Copy address<span>dashiellbr@gmail.com</span></button></div></div>
+        <a class="btn" href="https://github.com/RackerRacker" target="_blank" rel="noopener noreferrer">GitHub<svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="https://www.linkedin.com/in/dashiell-brown-rees-1051912b3" target="_blank" rel="noopener noreferrer">LinkedIn<svg width="14" height="14"><use href="#i-arrow"/></svg></a>
       </div>
       <span class="status"><i aria-hidden="true"></i>Available for full-time software and security roles</span>
       </div>
@@ -252,7 +272,7 @@ footer a{color:var(--ink2)}
     <div class="facts">
       <div><b>Dean's Award for Excellence</b>University of Canberra</div>
       <div><b>Cyber Taipan national top 10</b>Finalist, 2020</div>
-      <div><b>Graduating 2027</b>Two units and a capstone left</div>
+      <div><b>Graduating mid-2027</b>60 of 72 credit points done</div>
       <div><b>Five years customer-facing</b>Leading shifts, training staff</div>
     </div>
   </div>
@@ -370,6 +390,41 @@ footer a{color:var(--ink2)}
   </div>
 </section>
 
+<section id="agents" aria-labelledby="agents-h">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="agents-h">I work agent-first, and I own the result.</h2>
+      <p>I use Claude Code agents to plan, build, test and deploy, much like a lead works with a team: clear briefs, work split into parallel pieces, and every result checked before it ships.</p>
+    </div>
+    <article class="feature">
+      <div class="copy">
+        <h3>Real work, done this way</h3>
+        <div class="kind"><i></i><i class="s"></i>Claude Code · subagents · Claude API</div>
+        <ul class="pts">
+          <li><b>This portfolio:</b> built with Claude Code and a design skill. The design options ran in a parallel session, and separate reviewer agents checked the finished page before it went live.</li>
+          <li><b>Crew Hangouts:</b> the project carries standing rules for the agent, such as checking that no secrets are staged before every commit, and changes ship only after the security-rule tests pass.</li>
+          <li><b>Home lab:</b> an agent deployed Social Pulse to my server over SSH with key sign-in, while admin rights stay with me. I also run the Hermes agent there, boxed into one folder.</li>
+          <li><b>In my products:</b> the Claude API writes Ukraine War Updates' sourced daily briefing, powers S.C.O.O.B.Y's chat, and drives the agents in my investment research.</li>
+        </ul>
+      </div>
+      <div class="panel" role="img" aria-label="How a task runs: write the brief, split the work into parallel sessions and subagents, agents build and run the tests, I review the result running before it ships, and secrets and admin rights never go to the agent.">
+        <div class="ptitle"><span>How a task runs</span><span class="mono">claude code</span></div>
+        <div class="flow">
+          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-layers"/></svg></span><div><b>Brief</b><span>Goal, constraints and what done looks like, written down</span></div><em>CLAUDE.md</em></div>
+          <div class="join"></div>
+          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-box"/></svg></span><div><b>Split</b><span>Independent parts run as parallel sessions and subagents</span></div><em>parallel</em></div>
+          <div class="join"></div>
+          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-chart"/></svg></span><div><b>Build and test</b><span>Agents write the code and run the tests</span></div><em>tests</em></div>
+          <div class="join"></div>
+          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-check"/></svg></span><div><b>Review</b><span>I check the change and see it running before it ships</span></div><em>me</em></div>
+          <div class="join"></div>
+          <div class="step"><span class="ic s"><svg width="16" height="16"><use href="#i-shield"/></svg></span><div><b>Guardrails</b><span>Secrets and admin rights never go to the agent</span></div><em>least privilege</em></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section id="security" aria-labelledby="sec-h">
   <div class="wrap">
     <div class="shead">
@@ -432,7 +487,7 @@ footer a{color:var(--ink2)}
   <div class="wrap">
     <div class="shead">
       <h2 id="uni-h">University of Canberra, Bachelor of Software Engineering.</h2>
-      <p>2024 to 2027, with the Dean's Award for Excellence. Coursework I'm proud of:</p>
+      <p>Started July 2024, finishing mid-2027, with the Dean's Award for Excellence. 20 units done so far, listed below the coursework I'm proudest of.</p>
     </div>
     <div class="scroll">
       <table>
@@ -446,6 +501,11 @@ footer a{color:var(--ink2)}
         </tbody>
       </table>
     </div>
+    <div class="units" aria-label="Units completed">
+      <div><h3><i></i>Software engineering</h3><ul><li>Software Technology 1</li><li>Software Technology 2</li><li>Software Systems Architecture</li><li>System Software</li><li>Systems Analysis and Modelling</li><li>Database Design</li><li>Web Design and Programming</li><li>Mobile Technologies</li><li>Introduction to Data Science</li><li>Introduction to Statistics</li><li>Discrete Mathematics</li></ul></div>
+      <div><h3><i class="s"></i>Security and networks</h3><ul><li>Introduction to Cyber Security</li><li>Advanced Cyber Security</li><li>System and Network Administration</li><li>Network Architecture</li><li>Introduction to Network Engineering</li></ul></div>
+      <div><h3><i class="n"></i>Professional practice</h3><ul><li>Professional Practice in IT</li><li>Introduction to Information Technology</li><li>Technology and Engineering Management</li><li>Technological Innovation and Entrepreneurship</li></ul></div>
+    </div>
   </div>
 </section>
 
@@ -454,7 +514,7 @@ footer a{color:var(--ink2)}
     <div>
       <h2 id="about-h">Easy to work with, and I finish things.</h2>
       <p class="lead" style="margin-top:20px">Five years leading shifts and training staff at the Canberra Southern Cross Club taught me to turn what non-technical people need into something that works for them.</p>
-      <p class="sub">I work agent-first with Claude Code: scoping, designing, building, testing and deploying with an AI agent in the loop, and checking everything it produces. Outside work I follow financial markets, footy stats and world affairs, which is where several of these projects came from.</p>
+      <p class="sub">Outside work I follow financial markets, footy stats and world affairs, which is where several of these projects came from.</p>
       <ol class="timeline">
         <li><span>2021 – now</span><div><b>Customer Experience Attendant</b>Canberra Southern Cross Club. Supervisory duties, training new staff, and running AV for conferences and events.</div></li>
         <li><span>2024 – 2027</span><div><b>Bachelor of Software Engineering</b>University of Canberra. Dean's Award for Excellence.</div></li>
@@ -478,10 +538,10 @@ footer a{color:var(--ink2)}
   <div class="wrap">
     <h2 id="contact-h">Hiring for software or security? Let's talk.</h2>
     <p class="lead">I'm available full-time while I finish my degree, for graduate and junior roles in Canberra or remote.</p>
-    <a class="mail" href="mailto:dashiellbr@gmail.com">dashiellbr@gmail.com</a>
+    <div class="mailpick"><button class="mail" type="button" aria-haspopup="menu" aria-expanded="false">dashiellbr@gmail.com</button><div class="mailmenu" role="menu" hidden><a role="menuitem" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dashiellbr@gmail.com" target="_blank" rel="noopener noreferrer">Gmail<svg width="14" height="14"><use href="#i-arrow"/></svg></a><a role="menuitem" href="https://outlook.office.com/mail/deeplink/compose?to=dashiellbr@gmail.com" target="_blank" rel="noopener noreferrer">Outlook<svg width="14" height="14"><use href="#i-arrow"/></svg></a><a role="menuitem" href="mailto:dashiellbr@gmail.com" target="_blank" rel="noopener noreferrer">Your mail app<svg width="14" height="14"><use href="#i-arrow"/></svg></a><button role="menuitem" type="button" class="copy-mail">Copy address<span>dashiellbr@gmail.com</span></button></div></div>
     <div class="actions" style="margin-top:28px">
-      <a class="btn" href="https://github.com/RackerRacker">GitHub<svg width="14" height="14"><use href="#i-arrow"/></svg></a>
-      <a class="btn" href="https://www.linkedin.com/in/dashiell-brown-rees-1051912b3">LinkedIn<svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+      <a class="btn" href="https://github.com/RackerRacker" target="_blank" rel="noopener noreferrer">GitHub<svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+      <a class="btn" href="https://www.linkedin.com/in/dashiell-brown-rees-1051912b3" target="_blank" rel="noopener noreferrer">LinkedIn<svg width="14" height="14"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
@@ -515,6 +575,44 @@ footer a{color:var(--ink2)}
       });
     }, { passive: true });
   }
+
+  const picks = [...document.querySelectorAll('.mailpick')];
+  const closeAll = except => picks.forEach(p => {
+    if (p === except) return;
+    p.querySelector('.mailmenu').hidden = true;
+    p.firstElementChild.setAttribute('aria-expanded', 'false');
+  });
+  picks.forEach(p => {
+    const trigger = p.firstElementChild;
+    const menu = p.querySelector('.mailmenu');
+    trigger.addEventListener('click', () => {
+      const open = menu.hidden;
+      closeAll(p);
+      menu.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+      if (open) menu.querySelector('a,button').focus();
+    });
+    menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.hidden = true; trigger.setAttribute('aria-expanded', 'false'); } });
+    p.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !menu.hidden) { menu.hidden = true; trigger.setAttribute('aria-expanded', 'false'); trigger.focus(); }
+    });
+    const copy = menu.querySelector('.copy-mail');
+    copy.addEventListener('click', async () => {
+      const addr = copy.querySelector('span').textContent;
+      let ok = false;
+      try { await navigator.clipboard.writeText(addr); ok = true; } catch {
+        const t = document.createElement('textarea');
+        t.value = addr; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.append(t); t.select();
+        try { ok = document.execCommand('copy'); } catch {}
+        t.remove();
+      }
+      const label = copy.firstChild;
+      label.textContent = ok ? 'Copied ' : 'Copy failed, select it: ';
+      setTimeout(() => { label.textContent = 'Copy address'; }, 2200);
+    });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.mailpick')) closeAll(); });
 
   const group = document.querySelector('.filters');
   const pill = group.querySelector('.pill');
