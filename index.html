@@ -353,18 +353,18 @@ footer a{color:var(--ink2)}
         <h3>Home lab</h3>
         <div class="kind"><i class="s"></i>Infrastructure and security · 2026</div>
         <ul class="tags"><li>Ubuntu Server</li><li>Docker</li><li>Portainer</li><li>Tailscale</li><li>SSH</li></ul>
-        <p>A server at home that runs my own software around the clock: Social Pulse, the S.C.O.O.B.Y Discord bot and, most recently, the Hermes AI agent.</p>
+        <p>A server at home that runs my own software around the clock: Social Pulse, the Magpie Discord bot and, most recently, the Hermes AI agent.</p>
         <ul class="pts">
           <li>Hermes can run shell commands, so it lives in its own container with one folder, a 4 GB memory cap and no access to Docker. Removing it takes two commands.</li>
           <li>The rest of the network is mine too: DHCP and DNS run in-house, a DNS sinkhole blocks ads for every device, and the bot monitors my game servers.</li>
         </ul>
         <div class="secline"><svg width="16" height="16"><use href="#i-shield"/></svg><span><b>Security:</b> SSH key sign-in, Tailscale for access away from home, and app secrets in files only the service account can read.</span></div>
       </div>
-      <div class="panel" role="img" aria-label="What runs on the home server: Social Pulse, the S.C.O.O.B.Y Discord bot and the Hermes AI agent, each in its own Docker container, managed with Portainer and reached over the home network or Tailscale.">
+      <div class="panel" role="img" aria-label="What runs on the home server: Social Pulse, the Magpie Discord bot and the Hermes AI agent, each in its own Docker container, managed with Portainer and reached over the home network or Tailscale.">
         <div class="ptitle"><span>What runs on it</span><span class="mono">racker-server</span></div>
         <div class="flow">
           <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-chart"/></svg></span><div><b>Social Pulse</b><span>Express and PostgreSQL, in pitch mode for demos</span></div><em>:3000</em></div>
-          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-box"/></svg></span><div><b>S.C.O.O.B.Y</b><span>Discord bot with live Minecraft server monitoring</span></div><em>docker</em></div>
+          <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-box"/></svg></span><div><b>Magpie</b><span>Discord bot for music, daily news and game nights</span></div><em>docker</em></div>
           <div class="step"><span class="ic s"><svg width="16" height="16"><use href="#i-shield"/></svg></span><div><b>Hermes agent</b><span>Locked to its own folder, no Docker socket</span></div><em>4 GB cap</em></div>
           <div class="step"><span class="ic"><svg width="16" height="16"><use href="#i-layers"/></svg></span><div><b>Portainer</b><span>Manages the containers</span></div><em>admin</em></div>
           <div class="step"><span class="ic s"><svg width="16" height="16"><use href="#i-check"/></svg></span><div><b>Access</b><span>Home network, or Tailscale when away</span></div><em>SSH keys</em></div>
@@ -380,7 +380,7 @@ footer a{color:var(--ink2)}
       <button type="button" aria-pressed="false" data-f="sec">Security</button>
     </div>
     <div class="list" id="list">
-      <div class="item" data-k="sw"><h4><i></i>S.C.O.O.B.Y</h4><p>A modular Discord bot with Claude-powered chat, music, live Minecraft server monitoring and a two-way chat bridge. It runs in Docker on my home server.</p><div class="meta">Python · discord.py · Claude API · Docker</div></div>
+      <div class="item" data-k="sw"><h4><i></i><a href="https://github.com/RackerRacker/Magpie-Discord-Bot">Magpie</a></h4><p>A modular Discord bot with music, a daily weather and news brief, free game alerts, a quote book and game night voting. It runs in Docker on my home server.</p><div class="meta">Python · discord.py · SQLite · Docker</div></div>
       <div class="item" data-k="sw"><h4><i></i>WorldNews</h4><p>An interactive world map of the day's headlines in any language, with each article placed under every country it relates to.</p><div class="meta">Python · Dash · Leaflet · NewsAPI</div></div>
       <div class="item" data-k="sw"><h4><i></i>AFL Fantasy model</h4><p>A one-off experiment, for now: a model that predicts AFL Fantasy and SuperCoach scores, trained only on past games and tested on two held-out seasons.</p><div class="meta">Python · LightGBM · R · pandas</div></div>
       <div class="item" data-k="sw"><h4><i></i>AI investment research</h4><p>In progress: AI agents that research sectors such as defence spending for long-term investing, plus an ASX-aware paper-trading engine.</p><div class="meta">Python · multi-agent systems · Claude API</div></div>
@@ -404,7 +404,7 @@ footer a{color:var(--ink2)}
           <li><b>This portfolio:</b> built with Claude Code and a design skill. The design options ran in a parallel session, and separate reviewer agents checked the finished page before it went live.</li>
           <li><b>Crew Hangouts:</b> the project carries standing rules for the agent, such as checking that no secrets are staged before every commit, and changes ship only after the security-rule tests pass.</li>
           <li><b>Home lab:</b> an agent deployed Social Pulse to my server over SSH with key sign-in, while admin rights stay with me. I also run the Hermes agent there, boxed into one folder.</li>
-          <li><b>In my products:</b> the Claude API writes Ukraine War Updates' sourced daily briefing, powers S.C.O.O.B.Y's chat, and drives the agents in my investment research.</li>
+          <li><b>In my products:</b> the Claude API writes Ukraine War Updates' sourced daily briefing and drives the agents in my investment research.</li>
         </ul>
       </div>
       <div class="panel" role="img" aria-label="How a task runs: write the brief, split the work into parallel sessions and subagents, agents build and run the tests, I review the result running before it ships, and secrets and admin rights never go to the agent.">
